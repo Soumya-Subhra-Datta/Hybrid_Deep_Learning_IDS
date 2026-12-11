@@ -5,7 +5,8 @@ from tensorflow.keras.models import load_model
 
 from utils.encoders import protocol_encoder, service_encoder, flag_encoder
 
-model = load_model("models/cnn_lstm_model.h5", compile=False)
+# Rebuilt on Render by the training script during the build step
+model = load_model("models/cnn_lstm_model.keras", compile=False)
 scaler = joblib.load("models/scaler.pkl")
 
 FEATURES = [
