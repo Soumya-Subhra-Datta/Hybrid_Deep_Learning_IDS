@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="text-center mb-4">
+
+<h2 class="fw-bold">
+🛡 AI Real-Time Intrusion Detection
+</h2>
+
+<p class="text-muted">
+Enter the network connection details below and click Predict.
+</p>
+
+</div>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<form action="/realtime_predict" method="POST">
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+<label>Duration</label>
+<input type="number" class="form-control" name="duration" required min="0">
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Protocol</label>
+<select class="form-select" name="protocol_type" required>
+{% for p in protocols %}
+<option value="{{ p }}">{{ p }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Service</label>
+<select class="form-select" name="service" required>
+{% for s in services %}
+<option value="{{ s }}">{{ s }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Flag</label>
+<select class="form-select" name="flag" required>
+{% for f in flags %}
+<option value="{{ f }}">{{ f }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Source Bytes</label>
+<input type="number" class="form-control" name="src_bytes" required min="0">
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Destination Bytes</label>
+<input type="number" class="form-control" name="dst_bytes" required min="0">
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Logged In</label>
+<select class="form-select" name="logged_in">
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Connection Count</label>
+<input type="number" class="form-control" name="count" required min="0">
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Service Count</label>
+<input type="number" class="form-control" name="srv_count" required min="0">
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Destination Host Count</label>
+<input type="number" class="form-control" name="dst_host_count" required min="0">
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Destination Host Service Count</label>
+<input type="number" class="form-control" name="dst_host_srv_count" required min="0">
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Destination Host Same Service Rate</label>
+<input type="number"
+       class="form-control"
+       step="0.01"
+       min="0"
+       max="1"
+       name="dst_host_same_srv_rate"
+       required>
+</div>
+
+</div>
+
+<div class="text-center">
+
+<button class="btn btn-primary btn-lg">
+Predict Intrusion
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+{% if prediction %}
+
+<div class="card shadow mt-5">
+
+<div class="card-body text-center">
+
+<h3>Prediction Result</h3>
+
+{% if prediction=="Attack" %}
+
+<div class="alert alert-danger mt-4">
+
+<h2>🚨 ATTACK DETECTED</h2>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-success mt-4">
+
+<h2>✅ NORMAL TRAFFIC</h2>
+
+</div>
+
+{% endif %}
+
+<h4>
+
+Confidence :
+
+{{ confidence }} %
+
+</h4>
+
+<div class="progress mt-3">
+
+<div
+class="progress-bar bg-success"
+role="progressbar"
+style="width: {{ confidence }}%;"
+>
+
+{{ confidence }}%
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

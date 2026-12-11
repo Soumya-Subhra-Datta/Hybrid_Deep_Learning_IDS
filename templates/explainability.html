@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="text-center mb-4">
+
+        🧠 Explainable AI Dashboard
+
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    SHAP Summary Plot
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <img src="{{ url_for('static', filename='plots/shap_summary.png') }}"
+                         class="img-fluid">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+
+                    Top Features
+
+                </div>
+
+                <div class="card-body">
+
+                    <ol>
+
+                        <li>service</li>
+                        <li>protocol_type</li>
+                        <li>flag</li>
+                        <li>src_bytes</li>
+                        <li>dst_bytes</li>
+                        <li>count</li>
+                        <li>srv_count</li>
+                        <li>logged_in</li>
+                        <li>dst_host_count</li>
+                        <li>same_srv_rate</li>
+
+                    </ol>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            SHAP Feature Importance
+
+        </div>
+
+        <div class="card-body text-center">
+
+            <img src="{{ url_for('static', filename='plots/shap_bar.png') }}"
+                 class="img-fluid">
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="card shadow">
+
+        <div class="card-header bg-secondary text-white">
+
+            Explanation
+
+        </div>
+
+        <div class="card-body">
+
+            <p>
+
+                SHAP (SHapley Additive exPlanations) explains the prediction
+                made by the CNN-LSTM intrusion detection model by assigning
+                an importance value to each input feature.
+
+            </p>
+
+            <p>
+
+                Features with higher SHAP values contribute more strongly
+                toward classifying the network traffic as either
+                <b>Normal</b> or <b>Attack</b>.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

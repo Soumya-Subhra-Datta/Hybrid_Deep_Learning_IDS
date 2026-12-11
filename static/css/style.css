@@ -1,0 +1,59 @@
+body{
+    background:#eef3f8;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+.navbar{
+    background:#071a2f !important;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0px 12px 25px rgba(0,0,0,.2);
+}
+
+.btn{
+    border-radius:8px;
+}
+
+.btn-primary{
+    background:#1565c0;
+}
+
+.btn-success{
+    background:#2e7d32;
+}
+
+.btn-warning{
+    color:white;
+}
+
+.btn-info{
+    color:white;
+}
+
+.display-5{
+    font-weight:bold;
+}
+
+.card-header{
+    font-weight:bold;
+}
+
+table{
+    background:white;
+}
+
+.progress{
+    height:24px;
+}
+
+footer{
+    margin-top:50px;
+}

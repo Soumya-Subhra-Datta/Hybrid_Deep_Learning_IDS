@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="text-center mb-4">
+        📊 Intrusion Detection Report
+    </h2>
+
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h3>{{ total }}</h3>
+                    <p>Total Records</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow text-center border-success">
+                <div class="card-body">
+                    <h3 class="text-success">{{ normal }}</h3>
+                    <p>Normal Traffic</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow text-center border-danger">
+                <div class="card-body">
+                    <h3 class="text-danger">{{ attack }}</h3>
+                    <p>Attack Traffic</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h4 class="text-center">
+                        Detection Distribution
+                    </h4>
+
+                    <canvas id="pieChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h4 class="text-center">
+                        Detection Count
+                    </h4>
+
+                    <canvas id="barChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h4 class="mb-3">
+                Prediction Results
+            </h4>
+
+            <div style="height:500px; overflow:auto;">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Prediction</th>
+
+                            <th>Normal Probability</th>
+
+                            <th>Attack Probability</th>
+
+                            <th>Confidence</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for row in results %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        {% if row.Prediction == "Attack" %}
+
+                        <td class="text-danger fw-bold">
+                            🔴 Attack
+                        </td>
+
+                        {% else %}
+
+                        <td class="text-success fw-bold">
+                            🟢 Normal
+                        </td>
+
+                        {% endif %}
+
+                        <td>{{ row.Normal }}%</td>
+
+                        <td>{{ row.Attack }}%</td>
+
+                        <td>
+
+                            <div class="progress">
+
+                                {% if row.Prediction == "Attack" %}
+
+                                <div class="progress-bar bg-danger"
+
+                                     style="width:{{ row.Confidence }}%">
+
+                                    {{ row.Confidence }}%
+
+                                </div>
+
+                                {% else %}
+
+                                <div class="progress-bar bg-success"
+
+                                     style="width:{{ row.Confidence }}%">
+
+                                    {{ row.Confidence }}%
+
+                                </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const normal={{ normal }};
+const attack={{ attack }};
+
+new Chart(document.getElementById("pieChart"),{
+
+    type:"pie",
+
+    data:{
+
+        labels:["Normal","Attack"],
+
+        datasets:[{
+
+            data:[normal,attack],
+
+            backgroundColor:[
+                "#28a745",
+                "#dc3545"
+            ]
+
+        }]
+
+    }
+
+});
+
+new Chart(document.getElementById("barChart"),{
+
+    type:"bar",
+
+    data:{
+
+        labels:["Normal","Attack"],
+
+        datasets:[{
+
+            label:"Records",
+
+            data:[normal,attack],
+
+            backgroundColor:[
+                "#28a745",
+                "#dc3545"
+            ]
+
+        }]
+
+    },
+
+    options:{
+
+        responsive:true,
+
+        plugins:{
+
+            legend:{
+                display:false
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>📂 Batch Intrusion Detection</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <p class="lead">
+
+                Upload a CSV file containing network traffic records.
+                The CNN-LSTM model will classify each record as
+                <b>Normal</b> or <b>Attack</b>.
+
+            </p>
+
+            <hr>
+
+            <form action="/predict"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Select CSV Dataset
+
+                    </label>
+
+                    <input
+                        type="file"
+                        name="file"
+                        class="form-control"
+                        accept=".csv"
+                        required>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary btn-lg">
+
+                    🚀 Start Detection
+
+                </button>
+
+                <a href="{{ url_for('static', filename='sample/test.csv') }}"
+                   class="btn btn-success btn-lg ms-2">
+
+                    📥 Download Sample Dataset
+
+                </a>
+
+                <!-- Loading Spinner -->
+
+                <div id="loading" style="display:none;" class="mt-4 text-center">
+
+                    <div class="spinner-border text-primary"></div>
+
+                    <h5 class="mt-3">
+
+                        Running Intrusion Detection...
+
+                    </h5>
+
+                    <p>Please wait while the model analyzes the dataset.</p>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center h-100">
+
+                <div class="card-body">
+
+                    <h1>📊</h1>
+
+                    <h4>22,544</h4>
+
+                    <p>Testing Records</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center h-100">
+
+                <div class="card-body">
+
+                    <h1>⚡</h1>
+
+                    <h4>41</h4>
+
+                    <p>Network Features</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center h-100">
+
+                <div class="card-body">
+
+                    <h1>🧠</h1>
+
+                    <h4>CNN-LSTM</h4>
+
+                    <p>Detection Model</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h4>Instructions</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <ul>
+
+                <li>Upload only CSV files.</li>
+
+                <li>The dataset must contain the same 41 features used during model training.</li>
+
+                <li>You can download the sample dataset above for reference.</li>
+
+                <li>The system will classify each network connection as <b>Normal</b> or <b>Attack</b>.</li>
+
+                <li>After prediction, you'll see charts, probabilities, and confidence scores.</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.querySelector("form").addEventListener("submit", function(){
+
+    document.getElementById("loading").style.display = "block";
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="text-center mb-4">
+📈 Model Performance Dashboard
+</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+<div class="card shadow text-center">
+<div class="card-body">
+<h2 class="text-success">{{accuracy}}%</h2>
+Accuracy
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow text-center">
+<div class="card-body">
+<h2 class="text-primary">{{precision}}%</h2>
+Precision
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow text-center">
+<div class="card-body">
+<h2 class="text-warning">{{recall}}%</h2>
+Recall
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow text-center">
+<div class="card-body">
+<h2 class="text-danger">{{f1score}}%</h2>
+F1 Score
+</div>
+</div>
+</div>
+
+</div>
+
+<br>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+Confusion Matrix
+
+</div>
+
+<div class="card-body text-center">
+
+<img src="{{url_for('static',filename='plots/confusion_matrix.png')}}"
+class="img-fluid">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+Training Accuracy
+
+</div>
+
+<div class="card-body text-center">
+
+<img src="{{url_for('static',filename='plots/accuracy.png')}}"
+class="img-fluid">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card shadow">
+
+<div class="card-header bg-dark text-white">
+
+Dataset Statistics
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<tr>
+<th>Training Records</th>
+<td>{{train_records}}</td>
+</tr>
+
+<tr>
+<th>Testing Records</th>
+<td>{{test_records}}</td>
+</tr>
+
+<tr>
+<th>Features</th>
+<td>41</td>
+</tr>
+
+<tr>
+<th>Model</th>
+<td>CNN-LSTM Hybrid</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
